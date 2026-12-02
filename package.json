@@ -1,0 +1,11 @@
+{
+  "name": "financial-education",
+  "private": true,
+  "scripts": {
+    "test": "npm test --prefix react && npm test --prefix vue && npm test --prefix angular",
+    "build": "npm run build --prefix react && npm run build --prefix vue && npm run build --prefix angular",
+    "dev:react": "npm run dev --prefix react",
+    "dev:vue": "npm run dev --prefix vue",
+    "dev:angular": "npm run dev --prefix angular"
+  }
+}

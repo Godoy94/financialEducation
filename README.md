@@ -1,23 +1,41 @@
 # Educação Financeira
 
-Calculadora que sugere um salário mensal a partir do custo fixo. O projeto nasceu como exercício de HTML, CSS e JavaScript e foi reescrito em React, preservando a mesma conta e os mesmos textos de resultado.
+[![CI](https://github.com/Godoy94/financialEducation/actions/workflows/ci.yml/badge.svg)](https://github.com/Godoy94/financialEducation/actions/workflows/ci.yml)
 
-**Aplicação publicada:** https://financial-education-two.vercel.app
+Calculadora que sugere um salário mensal a partir do custo fixo. O projeto nasceu como exercício de HTML, CSS e JavaScript e hoje existe em três versões, com a mesma conta, os mesmos textos de resultado e a mesma cara.
+
+**Aplicação publicada:** https://financial-education-two.vercel.app (a versão React)
 
 ## O que a aplicação faz
 
 A pessoa informa o nome e o custo fixo mensal. O salário sugerido é o custo multiplicado por três, em reais (`pt-BR`).
 
-- Nome em branco vira **Visitante**.
+- Nome em branco, ou só com espaços, vira **Visitante**.
 - Custo vazio entra como zero.
+- Custo zero continua zero, e a tela não trata isso como erro.
 - Texto que não é número também entra como zero, e a tela avisa isso.
+- Número negativo é aceito e multiplicado por três.
 - Os campos aceitam `2500`, `2500.50` e o formato brasileiro `2.500,00`.
 - Depois de calcular, os campos são esvaziados.
 - **Limpar** apaga campos e resultado.
 
 O texto do resultado continua o da versão original: “Olá, {nome}, seu salário mensal deveria ser {valor}”.
 
+## As três versões
+
+Cada pasta é um projeto à parte, com o próprio `package.json`. Dá para instalar, rodar e testar uma sem mexer nas outras.
+
+| Pasta | Stack | Como sobe | Endereço |
+| --- | --- | --- | --- |
+| `react/` | React 19, TypeScript, Vite, Tailwind CSS | `npm run dev` | http://localhost:5173 |
+| `vue/` | Vue 3, TypeScript, Vite, Tailwind CSS | `npm run dev` | http://localhost:5174 |
+| `angular/` | Angular 22, componentes standalone, TypeScript, Tailwind CSS | `npm run dev` | http://localhost:4200 |
+
+A frase da introdução cita o framework daquela pasta. O resto da tela, a conta e os recados são os mesmos. As fontes Fraunces e Source Sans 3 vão no build, e os desenhos do porquinho e das notas são os SVG que já estavam no repositório.
+
 ## Capturas de tela
+
+A interface abaixo é a das três versões. A única diferença visível no texto é o nome do framework na introdução.
 
 ### Desktop
 
@@ -31,48 +49,50 @@ A mesma tela em largura de celular, com um custo de R$ 1.500,50 e salário suger
 
 ![Calculadora no celular com a saudação para Ana e o valor R$ 4.501,50](docs/mobile.png)
 
-## Stack
-
-- React
-- TypeScript
-- Vite
-- Tailwind CSS
-- Fontes Fraunces e Source Sans 3, servidas pelo próprio build
-- Publicação estática na Vercel
-
-A versão original usava HTML5, CSS3, Bootstrap 4 e JavaScript puro. Os desenhos do porquinho e das notas são os arquivos SVG que já estavam no repositório.
-
 ## Como executar
 
-É preciso Node.js 20 ou superior.
+É preciso Node.js 20 ou superior. Os comandos abaixo usam o que vem com o Node 22.
 
 ```bash
+cd react
 npm install
 npm run dev
 ```
 
-O Vite abre em http://localhost:5173.
+Troque `react` por `vue` ou `angular` para abrir as outras. `npm run preview`, no React e no Vue, serve a pasta gerada pelo build.
+
+Na raiz, depois de instalar as três, estes atalhos passam por todas:
 
 ```bash
 npm test
 npm run build
-npm run preview
 ```
 
-`npm test` verifica o nome vazio, o custo inválido e a multiplicação por três. `npm run build` gera a pasta `dist`. `npm run preview` serve essa pasta.
+## Testes
+
+`npm test` dentro de cada pasta cobre a conta e os fluxos da tela.
+
+A conta em si: nome vazio, custo vazio, zero, negativo, texto que não é número, formato brasileiro e a formatação em reais.
+
+A tela: calcular com nome e custo, esvaziar os campos, usar Visitante, avisar quando o custo não foi lido, calcular de novo por cima do resultado anterior e limpar tudo.
+
+São 25 testes em cada versão. `npm run build` gera a pasta publicada: `react/dist`, `vue/dist` e `angular/dist/angular`.
+
+## Integração contínua
+
+O workflow em `.github/workflows/ci.yml` roda em todo pull request e também no `master`. Para React, Vue e Angular, ele instala com `npm ci`, roda os testes e gera o build. O selo no topo aponta para esse workflow.
 
 ## Publicação na Vercel
 
-O `vercel.json` deixa o projeto existente na Vercel com o build estático do Vite:
+O site que já estava no ar continua sendo a versão React. O `vercel.json` da raiz aponta a instalação, o build e a pasta publicada para `react/`:
 
 | Configuração | Valor |
 | --- | --- |
-| Framework | Vite |
-| Instalação | `npm install` |
-| Build | `npm run build` |
-| Pasta publicada | `dist` |
+| Instalação | `npm ci --prefix react` |
+| Build | `npm run build --prefix react` |
+| Pasta publicada | `react/dist` |
 
-Não há API nem servidor próprio. A Vercel entrega o `index.html` e os arquivos gerados pelo Vite.
+Não há API nem servidor próprio.
 
 ## Autoria
 
