@@ -88,9 +88,11 @@ O site que já estava no ar continua sendo a versão React. O `vercel.json` da r
 
 | Configuração | Valor |
 | --- | --- |
-| Instalação | `npm ci --prefix react` |
+| Instalação | `npm ci --include=dev --prefix react` |
 | Build | `npm run build --prefix react` |
 | Pasta publicada | `react/dist` |
+
+O framework fica em branco de propósito: o Vite não está mais na raiz, e a Vercel procuraria um `index.html` que não existe ali. A instalação pede as dependências de desenvolvimento porque o build usa o TypeScript e o Vite, que não entram num `npm ci` de produção.
 
 Não há API nem servidor próprio.
 
